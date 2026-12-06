@@ -494,10 +494,9 @@ lemma clockStep_stock {st : PState V B} (hbal : ∀ v, 0 ≤ st.bal v) (fp : Foo
   · simp only [clockStep, withTick, toTotal, clockP, stockP, ofGated, planetStep,
       GatedStep.gatedStep, planetAdmissible]
     by_cases h : stockAdmissible fp st.stock e
-    · rw [if_pos ⟨(ledgerAdmissible_zero _ _).mpr (hbal _), h⟩, if_pos h]
-      rfl
-    · rw [if_neg (fun h' => h h'.2), if_neg h]
-      rfl
+    · have hz : LedgerCirculation.ledgerAdmissible 0 st.bal e := (ledgerAdmissible_zero _ _).mpr (hbal _)
+      simp only [hz, h, and_self, if_true] <;> rfl
+    · simp only [h, and_false, if_false] <;> rfl
 
 /-- ★ `canonStep ↔ planetStep` : sous soldes ≥ 0 et `ClockInv`, la charge de `b` après un pas
     du grand livre horodaté est le pas canonique avec horloge appliqué à la charge. -/

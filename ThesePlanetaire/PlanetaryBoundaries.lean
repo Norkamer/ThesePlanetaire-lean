@@ -270,7 +270,11 @@ theorem isBudgeted_iff (b : PlanetaryBoundary) :
 inductive Assessment
   | richardson2023  -- Richardson et al. 2023, table 1
   | phc2025         -- Planetary Health Check 2025
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype Assessment where
+  elems := {.richardson2023, .phc2025}
+  complete := by intro x; cases x <;> simp
 
 /-- Sens de la frontière : `up`, transgressée au-dessus du seuil (CO₂, E/MSY, Tg/an…) ;
     `down`, transgressée au-dessous (forêt restante, ozone, Ωarag). -/

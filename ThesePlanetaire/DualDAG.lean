@@ -1231,6 +1231,7 @@ theorem descending_chain_one_step (pool : FuturePool V) (demands : V × V → �
   by_cases h : init.card = 0
   · have h_empty : init = ∅ := Finset.card_eq_zero.mp h
     subst h_empty; simp [descending_chain, coupled_operator]
+    exact Finset.filter_empty _
   · have h_stab : descending_chain pool demands init 1 =
         descending_chain pool demands init (1 + 1) := by
       show coupled_operator pool demands init =
@@ -1524,7 +1525,8 @@ private lemma isAdmissible_of_budget (pool : FuturePool V) (demands : V × V →
               current ∪ {e} := by
     have := descending_chain_stable_propagates pool demands (current ∪ {e}) 0
       (current ∪ {e}).card h_stab
-    simpa using this
+    rw [Nat.zero_add] at this
+    exact this
   rw [h_eq]
   exact Finset.mem_union_right _ (Finset.mem_singleton_self e)
 

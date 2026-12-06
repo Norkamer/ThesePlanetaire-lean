@@ -166,7 +166,7 @@ variable [Fintype V]
 theorem sum_update_add (f : V → ℕ) (p : V) (x : ℕ) :
     ∑ v, Function.update f p x v + f p = ∑ v, f v + x := by
   rw [Finset.sum_update_of_mem (Finset.mem_univ p),
-    Finset.sum_eq_add_sum_diff_singleton_of_mem (Finset.mem_univ p) f]
+    Finset.sum_eq_add_sum_sdiff_singleton_of_mem (Finset.mem_univ p) f]
   ring
 
 theorem sum_xfer {ρ : V → ℕ} {p r : V} {k : ℕ} (hk : k ≤ ρ p) :

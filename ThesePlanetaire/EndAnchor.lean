@@ -253,6 +253,7 @@ lemma end_anchor_dfa_foldl_last {α : Type*} [Fintype α] [DecidableEq α]
     | nil =>
       unfold List.foldl
       simp
+      rfl
     | cons b l =>
       unfold List.foldl at ih ⊢
       have h2 := ih (if a ∈ anchor.terminalLetters then (1 : Fin 2) else (0 : Fin 2)) (List.cons_ne_nil b l)

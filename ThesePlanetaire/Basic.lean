@@ -97,7 +97,7 @@ theorem activation_count_once_only {V : Type*} [DecidableEq V]
 /-- Convert a loopfree directed graph to a simple (undirected) graph -/
 noncomputable def LoopfreeDigraph.toSimpleGraph (G : LoopfreeDigraph V) : SimpleGraph V where
   Adj u v := (u, v) ∈ G.edges ∨ (v, u) ∈ G.edges
-  symm := fun {u v} h => by rcases h with h | h; exact Or.inr h; exact Or.inl h
+  symm := ⟨fun _ _ h => h.symm⟩
   loopless := ⟨fun {v} h => by rcases h with h | h <;> exact absurd h (G.no_loops v)⟩
 
 /-- Decidability of adjacency in the symmetrized graph -/

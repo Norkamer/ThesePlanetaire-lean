@@ -107,9 +107,10 @@ instance : Semiring Z_min where
   zero_add := zero_add
   add_zero := add_zero
   nsmul := Z_min.nsmul
-  nsmul_zero := by intro a; simp [Z_min.nsmul]
+  nsmul_zero := by intro a; show Z_min.nsmul 0 a = 0; simp [Z_min.nsmul]
   nsmul_succ := by
     intro n a
+    show Z_min.nsmul (n + 1) a = Z_min.nsmul n a + a
     simp [Z_min.nsmul]
     by_cases hn : n = 0
     · subst hn; simp [add_eq, Z_min.add]

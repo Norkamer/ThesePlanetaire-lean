@@ -200,6 +200,7 @@ theorem coe_worstStep_iterate (hg : Supermodular g) (X : Finset V) :
       ← coe_worstStep_iterate hg X k]
     ext i
     simp [worstStep, br]
+    exact Iff.rfl
 
 variable [DecidableEq V]
 

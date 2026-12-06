@@ -401,7 +401,7 @@ theorem tenableD_subset_res_aux (hX : TenableD τ e C T X) :
     rw [Finset.union_compl] at hdraw
     refine ⟨hX.1 _ _ _ (by omega) hdraw, ?_⟩
     have := ih (t + 1) _ (by omega) (hX.2.2 _ _ _ (by omega) hdraw)
-    simpa [resD, peak_empty] using this
+    simpa [resD, peak_empty, peak, periodMass] using this
 
 omit [IsStrictOrderedRing 𝕜] in
 /-- ★ (d)(i) Toute famille tenable jusqu'à `T` est contenue dans la réserve datée. -/
@@ -453,9 +453,9 @@ theorem resP_stock (r : 𝕜) : ∀ n t (p : 𝕜),
     constructor
     · intro h k hk
       obtain rfl : k = 0 := by omega
-      simpa using h
+      simpa [resP] using h
     · intro h
-      simpa using h 0 le_rfl
+      simpa [resP] using h 0 le_rfl
   | n + 1, t, p => by
     have hs : ∀ k, ∑ i ∈ Finset.range k, periodMass e (t + 1 + (i + 1)) =
         ∑ i ∈ Finset.range k, periodMass e (t + 1 + 1 + i) := fun k =>

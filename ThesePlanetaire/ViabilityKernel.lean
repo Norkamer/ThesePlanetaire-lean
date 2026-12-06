@@ -108,7 +108,7 @@ theorem kernelChain_finite_stabilization (K : Finset S) (step : S → Finset S) 
       (kernelChain K step m).card ≤ Fintype.card S - m := by
     intro m hm
     induction m with
-    | zero => simpa using Finset.card_le_univ K
+    | zero => simpa [kernelChain] using Finset.card_le_univ K
     | succ m ih =>
       have hm' : m ≤ Fintype.card S := by omega
       have h_lt := h_card_strict m hm'

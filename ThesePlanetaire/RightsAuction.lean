@@ -281,7 +281,7 @@ theorem value_blind_inefficient {ι : Type*} [Fintype ι] [DecidableEq ι] {k : 
     have := Finset.card_le_card (fun x _ => h x : Finset.univ ⊆ W)
     rw [Finset.card_univ] at this
     omega
-  refine ⟨fun l => if l = j then 1 else 0, {j}, by simpa using hk, ?_⟩
+  refine ⟨fun l => if l = j then 1 else 0, {j}, by simpa using Nat.one_le_iff_ne_zero.2 (Nat.pos_iff_ne_zero.1 hk), ?_⟩
   rw [hblind _ 0, Finset.sum_singleton, if_pos rfl,
     Finset.sum_eq_zero fun l hl => if_neg (by rintro rfl; exact hj hl)]
   exact Nat.one_pos

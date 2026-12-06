@@ -55,7 +55,10 @@ inductive FClass
   | P
   | T
   | D
-  deriving DecidableEq, Repr, Fintype
+  deriving DecidableEq, Repr
+
+instance instFintypeFClass : Fintype FClass :=
+  ⟨⟨{FClass.P, FClass.T, FClass.D}, by decide⟩, fun x => by cases x <;> decide⟩
 
 /-- Rang numérique (l'ancien `k` de `parikhClass`). -/
 def FClass.toNat : FClass → ℕ
@@ -273,7 +276,10 @@ inductive Memory
   | regen
   /-- flux par période : le top remet la charge à zéro -/
   | flow
-  deriving DecidableEq, Repr, Fintype
+  deriving DecidableEq, Repr
+
+instance instFintypeMemory : Fintype Memory :=
+  ⟨⟨{Memory.stock, Memory.regen, Memory.flow}, by decide⟩, fun x => by cases x <;> decide⟩
 
 /-- Gouvernance de la frontière. -/
 inductive Governance
@@ -281,7 +287,10 @@ inductive Governance
   | free
   /-- garde « premier arrivé » : une émission n'est admise que si la charge reste ≤ `cap` -/
   | gated
-  deriving DecidableEq, Repr, Fintype
+  deriving DecidableEq, Repr
+
+instance instFintypeGovernance : Fintype Governance :=
+  ⟨⟨{Governance.free, Governance.gated}, by decide⟩, fun x => by cases x <;> decide⟩
 
 /-- Classe calculée : physique (horloge × mémoire) ⊔ gouvernance. -/
 def profileClass (clock : Bool) (mem : Memory) (gov : Governance) : FClass :=

@@ -374,13 +374,13 @@ instance : Dioid Bool where
   zero_add := by decide
   add_zero := by decide
   nsmul := λ n x => if n = 0 then (0 : Bool) else x
-  nsmul_zero := by intro x; simp
+  nsmul_zero := by intro x; rfl
   nsmul_succ := by
     intro n x
-    simp
     by_cases hn : n = 0
     · subst hn; cases x <;> rfl
-    · simp [hn]
+    · show (if n + 1 = 0 then (0 : Bool) else x) = (if n = 0 then (0 : Bool) else x) + x
+      rw [if_neg hn, if_neg (Nat.succ_ne_zero n)]
       cases x <;> rfl
   mul := (· ∧ ·)
   mul_assoc := by decide

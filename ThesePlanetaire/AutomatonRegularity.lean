@@ -59,7 +59,7 @@ theorem isRegular_of_finite_invariant (δ : σ → α → σ) (s₀ : σ) {Inv :
     (acc : σ → Bool) :
     Language.IsRegular ({w | acc (w.foldl δ s₀) = true} : Language α) := by
   letI : Fintype {s // Inv s} := hfin.fintype
-  rw [Language.isRegular_iff.{u, v}]
+  refine Language.isRegular_iff.{u, v}.mpr ?_
   refine ⟨{s // Inv s}, inferInstance, invariantDFA δ s₀ Inv h0 hδ acc, ?_⟩
   ext w
   rw [DFA.mem_accepts]

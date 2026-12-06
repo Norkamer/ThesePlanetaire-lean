@@ -1,7 +1,8 @@
 -- SPDX-License-Identifier: MIT
 -- Copyright (c) 2026 Lionel GRENET (Norkamer).
 -- Root of the frozen copy: the 75 modules imported, directly or not, by the
--- formal statements of three papers (see README.md).
+-- formal statements of three papers, and the module SymmetricClub added in
+-- version 1.1.0 (see README.md).
 import ThesePlanetaire.AdhesionEquilibria
 import ThesePlanetaire.AdhesionGame
 import ThesePlanetaire.AdhesionSafety
@@ -68,6 +69,7 @@ import ThesePlanetaire.SelfImpactLedger
 import ThesePlanetaire.SoftGate
 import ThesePlanetaire.SolvencyRegularity
 import ThesePlanetaire.SupplyPropagation
+import ThesePlanetaire.SymmetricClub
 import ThesePlanetaire.TokenizedCommons
 import ThesePlanetaire.TraceMonoid
 import ThesePlanetaire.TraceObservation

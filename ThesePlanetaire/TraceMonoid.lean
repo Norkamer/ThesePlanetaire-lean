@@ -31,7 +31,10 @@ inductive Letter
   | oceanAcidification  -- Acidification des océans
   | novelEntities       -- Entités nouvelles (polluants persistants)
   | atmosphericAerosols -- Aérosols atmosphériques
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance instFintypeLetter : Fintype Letter :=
+  ⟨⟨{Letter.climateChange, Letter.biogeochemicalFlows, Letter.freshwaterUse, Letter.landSystemChange, Letter.ozoneDepletion, Letter.biosphereIntegrity, Letter.oceanAcidification, Letter.novelEntities, Letter.atmosphericAerosols}, by decide⟩, fun x => by cases x <;> decide⟩
 
 /-- Identifiant numérique de la lettre (0 à 8), pour compatibilité avec le code existant utilisant .id -/
 def Letter.id (l : Letter) : ℕ :=
@@ -1236,8 +1239,8 @@ lemma mem_cliques_restrict (cf : CartierFoata) (s : Finset Letter) (hs : s ⊆ c
     (c : Finset Letter) :
     c ∈ cliques (cf.restrict s hs) ↔ c ∈ cliques cf ∧ c ⊆ s := by
   unfold cliques
-  simp only [restrict_indep_alphabet, restrict_indep_indep,
-             List.mem_filter, Finset.mem_toList, Finset.mem_powerset, decide_eq_true_eq]
+  simp only [List.mem_filter, Finset.mem_toList, Finset.mem_powerset, decide_eq_true_eq]
+  simp only [restrict_indep_alphabet, restrict_indep_indep]
   constructor
   · rintro ⟨hcs, hne, hindep⟩
     exact ⟨⟨hcs.trans hs, hne, hindep⟩, hcs⟩

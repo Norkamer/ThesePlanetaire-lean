@@ -1521,7 +1521,6 @@ lemma karp_d_ge_walkWeightL {V : Type*} [Fintype V] [DecidableEq V] (E : EdgeSet
   have hmem : g ∈ (Finset.univ : Finset (Fin (k+1) → V)) := Finset.mem_univ _
   have hle := Finset.le_sup
     (f := fun f => if f 0 = s ∧ f (Fin.last k) = v then walkWeight E k f else (0 : Z_max)) hmem
-  dsimp only at hle
   rw [if_pos ⟨hg0, hglast⟩, hwg] at hle
   exact hle
 

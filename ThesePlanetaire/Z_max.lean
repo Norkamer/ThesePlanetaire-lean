@@ -120,9 +120,10 @@ instance : CommSemiring Z_max where
   zero_add := zero_add
   add_zero := add_zero
   nsmul := Z_max.nsmul
-  nsmul_zero := by intro a; simp [Z_max.nsmul]
+  nsmul_zero := by intro a; show Z_max.nsmul 0 a = 0; simp [Z_max.nsmul]
   nsmul_succ := by
     intro n a
+    show Z_max.nsmul (n + 1) a = Z_max.nsmul n a + a
     simp [Z_max.nsmul]
     by_cases hn : n = 0
     · subst hn; simp [add_eq, Z_max.add]
@@ -207,7 +208,7 @@ instance : AddLeftMono Z_max := by
 lemma sup_mul_left {ι : Type*} [DecidableEq ι] (s : Finset ι) (a : Z_max) (f : ι → Z_max) :
     a * Finset.sup s f = Finset.sup s (λ i => a * f i) := by
   refine Finset.induction_on s ?_ ?_
-  · simpa using mul_zero a
+  · rw [Finset.sup_empty, Finset.sup_empty]; exact mul_zero a
   · intro i s his ih
     rw [Finset.sup_insert, Finset.sup_insert]
     show a * (f i + Finset.sup s f) = (a * f i) + Finset.sup s (λ i => a * f i)
@@ -217,7 +218,7 @@ lemma sup_mul_left {ι : Type*} [DecidableEq ι] (s : Finset ι) (a : Z_max) (f 
 lemma sup_mul_right {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι → Z_max) (a : Z_max) :
     (Finset.sup s f) * a = Finset.sup s (λ i => f i * a) := by
   refine Finset.induction_on s ?_ ?_
-  · simpa using zero_mul a
+  · rw [Finset.sup_empty, Finset.sup_empty]; exact zero_mul a
   · intro i s his ih
     rw [Finset.sup_insert, Finset.sup_insert]
     show (f i + Finset.sup s f) * a = (f i * a) + Finset.sup s (λ i => f i * a)
